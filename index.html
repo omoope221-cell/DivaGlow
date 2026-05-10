@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DIVAYP GLOW | Luxury Skincare by Diva Yinka & Prince</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Montserrat', 'sans-serif']
+          },
+          colors: {
+            gold: { 50:'#FDF9F0',100:'#F9F1D8',200:'#F0DEAA',300:'#E6CB7D',400:'#DDB850',500:'#D4A523',600:'#AA841C',700:'#7E6516',800:'#5D4B12' },
+            champagne: { 50:'#FAF7F2',100:'#F5F0E6',200:'#EDE3D2',300:'#E4D8C3' }
+          },
+          boxShadow: {
+            glow: '0 20px 50px rgba(212,165,35,.15)',
+            soft: '0 12px 35px rgba(0,0,0,.08)',
+            luxury: '0 30px 70px rgba(0,0,0,.12)'
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            slowPulse: 'pulse 4s infinite',
+            shimmer: 'shimmer 3s ease-in-out infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Montserrat', sans-serif; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+    @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-16px); } }
+    @keyframes shimmer { 0% { opacity: .55; transform: translateX(-8px);} 50% { opacity: 1; transform: translateX(8px);} 100% { opacity: .55; transform: translateX(-8px);} }
+    .btn-primary { background: linear-gradient(135deg, #D4A523, #AA841C); transition: all 0.3s ease; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,165,35,0.35); }
+    .glass { backdrop-filter: blur(16px); background: rgba(255,255,255,.72); }
+    .soft-border { border: 1px solid rgba(212,165,35,.15); }
+    .product-badge { position:absolute; top:12px; left:12px; background: linear-gradient(135deg,#D4A523,#AA841C); color:#fff; padding: 4px 12px; font-size: 10px; font-weight:700; border-radius:999px; z-index:10; letter-spacing:.08em; text-transform:uppercase; }
+    .toast { transform: translateX(120%); transition: transform .3s ease; }
+    .toast.show { transform: translateX(0); }
+    .hero-ring { background: radial-gradient(circle, rgba(212,165,35,.2) 0%, rgba(212,165,35,0) 65%); }
+    .section-title { letter-spacing: .3em; text-transform: uppercase; font-size: .75rem; color: #AA841C; }
+    .card-hover { transition: all .35s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,.10); }
+    .notify-dot { width: 8px; height: 8px; border-radius: 999px; background: #dc2626; display: inline-block; margin-right: 8px; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-champagne-50 via-white to-gold-50 text-gray-800 overflow-x-hidden">
+
+  <div class="fixed inset-0 pointer-events-none">
+    <div class="absolute -top-10 -left-10 w-72 h-72 rounded-full hero-ring animate-float"></div>
+    <div class="absolute top-40 right-0 w-96 h-96 rounded-full hero-ring animate-float" style="animation-delay:1s;"></div>
+    <div class="absolute bottom-20 left-1/3 w-64 h-64 rounded-full hero-ring animate-float" style="animation-delay:2s;"></div>
+  </div>
+
+  <div class="secret-admin-trigger" id="secretAdminTrigger"></div>
+
+  <nav class="fixed w-full z-50 transition-all bg-white/80 backdrop-blur-xl border-b border-gold-200/30" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+          <div class="relative w-12 h-12 mr-3">
+            <div class="absolute inset-0 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full animate-pulse"></div>
+            <div class="absolute inset-1 bg-white rounded-full flex items-center justify-center shadow-soft">
+              <i class="fas fa-crown text-gold-600"></i>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-serif text-2xl font-bold tracking-wide">DIVAYP <span class="text-gold-600">GLOW</span></h1>
+            <p class="text-[10px] tracking-[0.25em] text-gold-600 uppercase">Diva Yinka & Prince</p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex space-x-8 items-center">
+          <a onclick="showPage('home')" class="nav-link cursor-pointer text-sm uppercase tracking-[0.2em] font-medium hover:text-gold-600 transition">Home</a>
+          <a onclick="showPage('shop')" class="nav-link cursor-pointer text-sm uppercase tracking-[0.2em] font-medium hover:text-gold-600 transition">Collection</a>
+          <a onclick="showPage('routine')" class="nav-link cursor-pointer text-sm uppercase tracking-[0.2em] font-medium hover:text-gold-600 transition">Rituals</a>
+          <a onclick="showPage('consult')" class="nav-link cursor-pointer text-sm uppercase tracking-[0.2em] font-medium hover:text-gold-600 transition">Skin Consult</a>
+          <a onclick="showPage('contact')" class="nav-link cursor-pointer text-sm uppercase tracking-[0.2em] font-medium hover:text-gold-600 transition">Contact</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button onclick="toggleCart()" class="relative w-11 h-11 rounded-full bg-white shadow-soft flex items-center justify-center hover:text-gold-600 transition">
+            <i class="fas fa-shopping-bag text-lg"></i>
+            <span id="cartCount" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] w-5 h-5 rounded-full hidden items-center justify-center font-bold">0</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 rounded-full bg-white shadow-soft flex items-center justify-center">
+            <i class="fas fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden glass border-t border-gold-200/30">
+      <div class="px-6 py-4 space-y-3 text-sm uppercase tracking-[0.15em]">
+        <a onclick="showPage('home')" class="block">Home</a>
+        <a onclick="showPage('shop')" class="block">Collection</a>
+        <a onclick="showPage('routine')" class="block">Rituals</a>
+        <a onclick="showPage('consult')" class="block">Skin Consult</a>
+        <a onclick="showPage('contact')" class="block">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="cartSidebar" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="toggleCart()"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-500">
+      <div class="h-full flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center">
+          <h2 class="font-serif text-3xl">Your Bag</h2>
+          <button onclick="toggleCart()" class="w-10 h-10 rounded-full hover:bg-gray-100"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-4"></div>
+        <div class="p-6 border-t bg-champagne-50">
+          <div class="flex justify-between mb-4 text-lg">
+            <span>Total</span>
+            <span id="cartTotal" class="font-bold text-gold-600">₦0</span>
+          </div>
+          <button onclick="showCheckout()" class="w-full btn-primary text-white py-3 uppercase tracking-[0.15em] text-sm rounded-full">
+            Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50">
+    <div class="bg-white max-w-2xl w-full max-h-[90vh] overflow-auto p-6 rounded-3xl shadow-2xl soft-border">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-serif text-3xl">Checkout</h2>
+        <button onclick="closeCheckout()" class="w-10 h-10 rounded-full hover:bg-gray-100"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="checkoutForm">
+        <div class="space-y-4">
+          <input type="text" placeholder="Full Name" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-gold-400 outline-none">
+          <input type="tel" placeholder="Phone" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-gold-400 outline-none">
+          <input type="email" placeholder="Email" class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-gold-400 outline-none">
+          <textarea placeholder="Address" required rows="3" class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-gold-400 outline-none"></textarea>
+          <div class="border-t pt-4">
+            <p class="font-bold mb-2">Payment: Bank Transfer or PalmPay</p>
+            <p class="text-sm text-gray-600">Ecobank: 4750005729 / PalmPay: 7037119255 (OLAYINKA OMOLARA ODEYEMI)</p>
+            <input type="file" accept="image/*" id="paymentProof" class="mt-3 block w-full text-sm">
+          </div>
+          <button type="submit" class="btn-primary text-white py-3 w-full rounded-xl">
+            Place Order
+          </button>
+        </div>
+      </form>
+      <button onclick="closeCheckout()" class="mt-4 text-sm text-gray-500">Close</button>
+    </div>
+  </div>
+
+  <div id="consultModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60">
+    <div class="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl soft-border">
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gold-100 flex items-center justify-center mb-3">
+          <i class="fas fa-clinic-medical text-2xl text-gold-600"></i>
+        </div>
+        <h3 class="font-serif text-3xl font-bold">Personalized Skin Consult</h3>
+        <p class="text-gray-600 text-sm mt-2">Pay ₦5,000 for expert skin type recommendation by Diva Yinka & Prince</p>
+        <div class="bg-champagne-50 p-4 my-4 rounded-2xl soft-border text-left">
+          <p class="font-mono font-bold">PalmPay: <span class="text-gold-700">7037119255</span></p>
+          <p class="text-sm">OLAYINKA OMOLARA ODEYEMI</p>
+        </div>
+        <input type="file" id="consultReceipt" accept="image/*" class="w-full border p-2 text-sm rounded-xl">
+        <div class="mt-4">
+          <button onclick="submitConsultPayment()" class="btn-primary text-white px-6 py-3 rounded-xl w-full">
+            Upload Receipt & Activate Chat
+          </button>
+        </div>
+        <button onclick="closeConsultModal()" class="mt-3 text-xs text-gray-400">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="consultChatPanel" class="fixed bottom-24 right-4 z-40 w-80 bg-white rounded-3xl shadow-2xl border border-gold-200 hidden flex-col overflow-hidden" style="height: 500px;">
+    <div class="bg-gradient-to-r from-gold-500 to-gold-700 p-3 text-white flex justify-between items-center">
+      <span class="font-semibold">✨ DIVAYP Glow Concierge</span>
+      <button onclick="closeChatPanel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-2 bg-champagne-50 text-sm"></div>
+    <div class="p-2 bg-white border-t flex">
+      <input type="text" id="chatInput" placeholder="Ask skincare advice..." class="flex-1 p-2 border rounded-l-xl outline-none">
+      <button onclick="sendChatMessage()" class="bg-gold-500 px-4 rounded-r-xl text-white">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+    <div class="text-[10px] text-center text-gray-400 p-1">Connected to DIVAYP admin</div>
+  </div>
+
+  <div id="adminPage" class="fixed inset-0 z-[9999] bg-gray-50 overflow-y-auto hidden">
+    <div class="bg-gray-900 text-white p-4 sticky top-0 shadow-lg z-10">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <i class="fas fa-crown text-gold-400 text-2xl"></i>
+          <h2 class="font-serif text-2xl">DIVAYP GLOW Admin</h2>
+        </div>
+        <button onclick="closeAdminPage()" class="bg-rose-500 hover:bg-rose-600 px-5 py-2 rounded-lg transition">Exit Dashboard</button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto p-6 space-y-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl shadow-soft border-l-4 border-gold-500"><p class="text-xs text-gray-500 uppercase">Products</p><p id="statProducts" class="text-3xl font-bold">0</p></div>
+        <div class="bg-white p-5 rounded-2xl shadow-soft border-l-4 border-blue-500"><p class="text-xs text-gray-500 uppercase">Orders</p><p id="statOrders" class="text-3xl font-bold">0</p></div>
+        <div class="bg-white p-5 rounded-2xl shadow-soft border-l-4 border-green-500"><p class="text-xs text-gray-500 uppercase">Consult Payments</p><p id="statConsults" class="text-3xl font-bold">0</p></div>
+        <div class="bg-white p-5 rounded-2xl shadow-soft border-l-4 border-purple-500"><p class="text-xs text-gray-500 uppercase">Revenue (₦)</p><p id="statRevenue" class="text-3xl font-bold">₦0</p></div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-soft p-6 soft-border">
+        <h3 class="font-serif text-3xl mb-4"><i class="fas fa-plus-circle text-gold-600 mr-2"></i> Add New Product</h3>
+        <form id="adminAddProductForm" class="grid md:grid-cols-3 gap-4">
+          <input type="text" id="adminProdName" placeholder="Product Name" class="border p-3 rounded-xl" required>
+          <input type="number" id="adminProdPrice" placeholder="Price (₦)" class="border p-3 rounded-xl" required>
+
+          <select id="adminProdCategory" class="border p-3 rounded-xl">
+            <option value="body">Body Care</option>
+            <option value="face">Face Care</option>
+            <option value="lip">Lip Care</option>
+            <option value="makeup">Makeup</option>
+            <option value="fragrance">Fragrance</option>
+            <option value="hair">Hair Care</option>
+          </select>
+
+          <div class="md:col-span-3 bg-champagne-50 border border-gold-100 rounded-2xl p-4 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Product Image</label>
+              <input type="file" id="adminProdImageFile" accept="image/*" class="w-full border p-3 rounded-xl bg-white">
+              <div id="adminImagePreview" class="hidden mt-4">
+                <img id="adminImagePreviewImg" src="" alt="Preview" class="w-32 h-32 object-cover rounded-2xl border shadow-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Product Tag</label>
+              <select id="adminProdTag" class="w-full border p-3 rounded-xl bg-white">
+                <option value="">No Tag</option>
+                <option value="new">New</option>
+                <option value="best selling">Best Selling</option>
+                <option value="limited">Limited</option>
+              </select>
+            </div>
+            <p class="text-xs text-gray-500">Choose an image from your device and assign a visible tag to the product.</p>
+          </div>
+
+          <input type="number" id="adminProdStock" placeholder="Stock" value="10" class="border p-3 rounded-xl">
+          <div class="flex items-center gap-3 border rounded-xl px-3 py-3">
+            <input type="checkbox" id="adminProdFeatured">
+            <label for="adminProdFeatured">Feature on Homepage</label>
+          </div>
+          <button type="submit" class="btn-primary text-white py-3 rounded-xl font-semibold md:col-span-3">
+            Add Product
+          </button>
+        </form>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-3xl shadow-soft p-6 soft-border">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-3xl"><i class="fas fa-bell text-gold-600 mr-2"></i> Admin Notifications</h3>
+            <button onclick="clearNotifications()" class="text-sm text-red-500">Clear All</button>
+          </div>
+          <div id="adminNotificationsList" class="space-y-3 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-soft p-6 soft-border">
+          <h3 class="font-serif text-3xl mb-4"><i class="fas fa-boxes text-gold-600 mr-2"></i> Manage Products</h3>
+          <div id="adminProductList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-soft p-6 soft-border">
+        <h3 class="font-serif text-3xl mb-4"><i class="fas fa-comments text-gold-600 mr-2"></i> Consultation Payments & Chat</h3>
+        <div id="consultPaymentsList" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-soft p-6 soft-border">
+        <h3 class="font-serif text-3xl mb-4"><i class="fas fa-shopping-cart text-gold-600 mr-2"></i> Customer Orders</h3>
+        <div id="adminOrdersList" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-soft p-6 soft-border">
+        <h3 class="font-serif text-3xl mb-4"><i class="fas fa-reply-all text-gold-600 mr-2"></i> Send Reply to Customer</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <input type="text" id="adminReplyConsultId" placeholder="Consultation Payment ID" class="border p-3 rounded-xl">
+          <input type="text" id="adminReplyMessage" placeholder="Your message (recommendation)" class="border p-3 rounded-xl">
+          <button onclick="sendAdminReply()" class="btn-primary text-white px-6 py-3 rounded-xl md:col-span-2">Send Reply</button>
+        </div>
+        <p class="text-xs text-gray-400 mt-2">Customer will see reply instantly in their chat panel</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="mainContent" class="pt-24">
+    <div id="page-home" class="page-section">
+      <section class="relative min-h-[92vh] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10 items-center">
+          <div class="space-y-7">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-soft soft-border">
+              <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+              <span class="text-xs uppercase tracking-[0.25em] text-gold-700">Premium skincare studio</span>
+            </div>
+            <p class="text-gold-600 text-sm tracking-[0.35em] uppercase">Luxury Skincare Studio</p>
+            <h1 class="font-serif text-6xl md:text-8xl leading-[0.9]">
+              Unveil Your <span class="text-gold-600">Radiance</span>
+            </h1>
+            <p class="text-gray-600 max-w-xl text-lg leading-8">
+              Discover premium skincare, personalized routines, luxury consultations, and curated products designed to elevate your glow.
+            </p>
+            <div class="flex gap-4 flex-wrap">
+              <button onclick="showPage('shop')" class="btn-primary text-white px-8 py-3 rounded-full">Shop Now</button>
+              <button onclick="showPage('consult')" class="bg-white border border-gold-200 text-gold-700 px-8 py-3 rounded-full shadow-soft">Skin Consult</button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="absolute -inset-6 bg-gold-100 rounded-[2rem] blur-2xl opacity-60"></div>
+            <div class="relative rounded-[2rem] overflow-hidden shadow-luxury bg-white">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=900" class="w-full h-[560px] object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="text-center mb-10">
+          <p class="section-title">Curated Selection</p>
+          <h2 class="font-serif text-5xl md:text-6xl mt-2">Featured Products</h2>
+        </div>
+        <div id="featuredProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </div>
+
+    <div id="page-shop" class="page-section hidden">
+      <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="mb-8">
+          <input type="text" id="shopSearchInput" placeholder="Search products..." class="w-full p-4 border border-gold-200 rounded-full shadow-soft" onkeyup="renderShopPage()">
+        </div>
+        <div id="shopProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </div>
+
+    <div id="page-routine" class="page-section hidden">
+      <section class="relative py-20">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <p class="section-title">Rituals</p>
+            <h2 class="font-serif text-6xl md:text-7xl mt-3 leading-none">
+              5-Minute Glow <span class="text-gold-600">Ritual</span>
+            </h2>
+            <p class="mt-5 text-gray-600 text-lg leading-8">
+              A simple but luxurious skincare flow designed to keep your skin soft, bright, and healthy every day.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-8 items-start">
+            <div class="bg-white rounded-[2rem] shadow-2xl soft-border p-8">
+              <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-full bg-gold-100 flex items-center justify-center text-gold-600">
+                  <i class="fas fa-water"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif text-4xl">Daily Skincare Steps</h3>
+                  <p class="text-sm text-gray-500">Follow this sequence morning and night.</p>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 rounded-full bg-gold-600 text-white flex items-center justify-center font-bold">1</div>
+                  <div><h4 class="font-semibold text-lg">Cleanse</h4><p class="text-gray-600">Remove dirt, oil, and buildup to prepare the skin.</p></div>
+                </div>
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 rounded-full bg-gold-600 text-white flex items-center justify-center font-bold">2</div>
+                  <div><h4 class="font-semibold text-lg">Tone</h4><p class="text-gray-600">Balance and refresh the skin after cleansing.</p></div>
+                </div>
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 rounded-full bg-gold-600 text-white flex items-center justify-center font-bold">3</div>
+                  <div><h4 class="font-semibold text-lg">Treat</h4><p class="text-gray-600">Use serum or treatment products for your skin concern.</p></div>
+                </div>
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 rounded-full bg-gold-600 text-white flex items-center justify-center font-bold">4</div>
+                  <div><h4 class="font-semibold text-lg">Moisturize</h4><p class="text-gray-600">Lock in hydration and keep your skin smooth.</p></div>
+                </div>
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 rounded-full bg-gold-600 text-white flex items-center justify-center font-bold">5</div>
+                  <div><h4 class="font-semibold text-lg">Protect</h4><p class="text-gray-600">Always finish with sunscreen during the day.</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="bg-gradient-to-br from-gold-500 to-gold-700 text-white rounded-[2rem] p-8 shadow-2xl">
+                <p class="uppercase tracking-[0.3em] text-xs mb-3 text-gold-100">Glow Tip</p>
+                <h3 class="font-serif text-4xl mb-4">Consistency wins.</h3>
+                <p class="leading-8 text-gold-50">
+                  Great skin comes from regular care, the right products, and routines matched to your skin type.
+                </p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="bg-white rounded-3xl p-6 shadow-soft soft-border card-hover">
+                  <i class="fas fa-sun text-gold-600 text-2xl mb-4"></i>
+                  <h4 class="font-semibold text-xl mb-2">Morning Routine</h4>
+                  <p class="text-sm text-gray-600">Cleanse, treat, moisturize, and protect.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 shadow-soft soft-border card-hover">
+                  <i class="fas fa-moon text-gold-600 text-2xl mb-4"></i>
+                  <h4 class="font-semibold text-xl mb-2">Night Routine</h4>
+                  <p class="text-sm text-gray-600">Cleanse, repair, hydrate, and rest.</p>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-[2rem] p-6 shadow-soft soft-border">
+                <h4 class="font-serif text-3xl mb-4">Recommended Categories</h4>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-4 py-2 rounded-full bg-gold-50 text-gold-700 text-sm">Oily Skin</span>
+                  <span class="px-4 py-2 rounded-full bg-gold-50 text-gold-700 text-sm">Dry Skin</span>
+                  <span class="px-4 py-2 rounded-full bg-gold-50 text-gold-700 text-sm">Combination Skin</span>
+                  <span class="px-4 py-2 rounded-full bg-gold-50 text-gold-700 text-sm">Sensitive Skin</span>
+                  <span class="px-4 py-2 rounded-full bg-gold-50 text-gold-700 text-sm">Acne Care</span>
+                  <span class="px-4 py-2 rounded-full bg-gold-50 text-gold-700 text-sm">Glow Routine</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-consult" class="page-section hidden">
+      <div class="max-w-2xl mx-auto px-4 py-16 text-center">
+        <i class="fas fa-user-md text-6xl text-gold-500 mb-4"></i>
+        <h2 class="font-serif text-5xl">Personal Skin Consultation</h2>
+        <p class="text-gray-600 my-4 leading-8">
+          Get a customized skincare routine curated by Diva Yinka. Pay ₦5,000 to PalmPay 7037119255 (OLAYINKA OMOLARA ODEYEMI) and upload receipt. Unlock 1-on-1 chat with admin for personalized product recommendations.
+        </p>
+        <button onclick="openConsultModal()" class="btn-primary text-white px-8 py-3 mt-4 rounded-full">Start Consultation (₦5,000)</button>
+      </div>
+    </div>
+
+    <div id="page-contact" class="page-section hidden">
+      <section class="relative py-20">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="grid lg:grid-cols-2 gap-10 items-start">
+            <div class="relative">
+              <div class="absolute -top-8 -left-6 w-28 h-28 bg-gold-100 rounded-full blur-2xl opacity-70"></div>
+              <div class="glass soft-border rounded-[2rem] p-8 shadow-2xl relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-50 text-gold-700 text-xs uppercase tracking-[0.3em] mb-4">
+                  <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                  Contact DIVAYP GLOW
+                </div>
+
+                <h2 class="font-serif text-5xl md:text-6xl leading-none mb-4">
+                  Let’s Create Your
+                  <span class="text-gold-600">Glow Story</span>
+                </h2>
+
+                <p class="text-gray-600 leading-8 text-lg mb-8 max-w-xl">
+                  Reach out for product inquiries, skincare guidance, order help, or consultation support. We respond with care, elegance, and attention to detail.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="bg-white rounded-2xl p-4 shadow-soft soft-border">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold-600 mb-2">WhatsApp</p>
+                    <p class="font-semibold text-gray-800">08132120767</p>
+                  </div>
+                  <div class="bg-white rounded-2xl p-4 shadow-soft soft-border">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold-600 mb-2">Email</p>
+                    <p class="font-semibold text-gray-800">omoyinkap@gmail.com</p>
+                  </div>
+                  <div class="bg-white rounded-2xl p-4 shadow-soft soft-border">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold-600 mb-2">Response Time</p>
+                    <p class="font-semibold text-gray-800">Within 24 hours</p>
+                  </div>
+                  <div class="bg-white rounded-2xl p-4 shadow-soft soft-border">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold-600 mb-2">Consultation</p>
+                    <p class="font-semibold text-gray-800">₦5,000 skin review</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] shadow-2xl soft-border p-8">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.3em] text-gold-600">Send a message</p>
+                  <h3 class="font-serif text-4xl mt-2">Contact Form</h3>
+                </div>
+                <div class="w-14 h-14 rounded-full bg-gold-50 flex items-center justify-center text-gold-600">
+                  <i class="fas fa-feather-pointed text-xl"></i>
+                </div>
+              </div>
+
+              <form id="contactFormSimple" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <input type="text" placeholder="Your Name" class="w-full p-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-gold-400 outline-none bg-gray-50">
+                  <input type="email" placeholder="Your Email" class="w-full p-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-gold-400 outline-none bg-gray-50">
+                </div>
+                <input type="text" placeholder="Subject" class="w-full p-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-gold-400 outline-none bg-gray-50">
+                <textarea placeholder="Write your message here..." class="w-full p-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-gold-400 outline-none bg-gray-50" rows="6"></textarea>
+                <button class="btn-primary text-white px-6 py-4 rounded-2xl w-full font-semibold tracking-[0.2em] uppercase">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-white text-center p-8 text-sm mt-20">
+    <p>© 2026 DIVAYP GLOW — Diva Yinka & Prince</p>
+  </footer>
+
+  <div id="toastContainer" class="fixed top-24 right-4 z-50 space-y-2"></div>
+
+  <script>
+    let products = JSON.parse(localStorage.getItem('divayp_products')) || [
+      { id: 1, name: "Silken Body Cream", price: 8500, category: "body", image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400", description: "Luxurious moisturizer", badge: "Best Selling", stock: 20, featured: true },
+      { id: 2, name: "Radiance Face Serum", price: 12000, category: "face", image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400", description: "Vitamin C glow", badge: "New", stock: 15, featured: true },
+      { id: 3, name: "Opulent Lip Oil", price: 3500, category: "lip", image: "https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?w=400", description: "Hydrating shine", badge: "Limited", stock: 30, featured: false }
+    ];
+    let cart = JSON.parse(localStorage.getItem('divayp_cart')) || [];
+    let orders = JSON.parse(localStorage.getItem('divayp_orders')) || [];
+    let consultPayments = JSON.parse(localStorage.getItem('divayp_consult_payments')) || [];
+    let consultMessages = JSON.parse(localStorage.getItem('divayp_consult_messages')) || [];
+    let adminNotifications = JSON.parse(localStorage.getItem('divayp_notifications')) || [];
+    let activeChatId = null;
+
+    function saveAll() {
+      localStorage.setItem('divayp_products', JSON.stringify(products));
+      localStorage.setItem('divayp_cart', JSON.stringify(cart));
+      localStorage.setItem('divayp_orders', JSON.stringify(orders));
+      localStorage.setItem('divayp_consult_payments', JSON.stringify(consultPayments));
+      localStorage.setItem('divayp_consult_messages', JSON.stringify(consultMessages));
+      localStorage.setItem('divayp_notifications', JSON.stringify(adminNotifications));
+    }
+
+    function renderUI() { renderFeatured(); renderShopPage(); updateCartUI(); }
+    function initApp() { renderUI(); renderAdminNotifications(); requestNotificationPermissionOnLoad(); }
+
+    function requestNotificationPermissionOnLoad() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+    }
+
+    function notifyAdmin(title, message, type = 'info') {
+      const item = { id: Date.now(), title, message, type, date: new Date().toLocaleString() };
+      adminNotifications.unshift(item);
+      saveAll();
+      renderAdminNotifications();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body: message });
+      }
+    }
+
+    function renderAdminNotifications() {
+      const box = document.getElementById('adminNotificationsList');
+      if (!box) return;
+      box.innerHTML = adminNotifications.map(n => `
+        <div class="p-4 rounded-2xl border bg-white">
+          <div class="flex items-start gap-3">
+            <span class="notify-dot ${n.type === 'order' ? 'bg-blue-600' : n.type === 'consult' ? 'bg-green-600' : 'bg-red-600'}"></span>
+            <div class="flex-1">
+              <p class="font-semibold">${n.title}</p>
+              <p class="text-sm text-gray-600">${n.message}</p>
+              <p class="text-xs text-gray-400 mt-1">${n.date}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearNotifications() {
+      adminNotifications = [];
+      saveAll();
+      renderAdminNotifications();
+      showToast("Notifications cleared");
+    }
+
+    function renderFeatured() {
+      const container = document.getElementById('featuredProducts');
+      if (container) container.innerHTML = products.filter(p => p.featured).slice(0, 4).map(p => productCard(p)).join('');
+    }
+
+    function normalizeBadge(badge) {
+      if (!badge) return 'Premium';
+      return badge.toString().toUpperCase();
+    }
+
+    function productCard(p) {
+      return `
+        <div class="border border-gold-100 rounded-3xl overflow-hidden bg-white group shadow-soft card-hover">
+          <div class="relative">
+            <img src="${p.image}" class="w-full aspect-square object-cover transition duration-500 group-hover:scale-105">
+            <div class="product-badge">${normalizeBadge(p.badge)}</div>
+            <button onclick="addToCart(${p.id})" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur text-xs py-3 rounded-full opacity-0 group-hover:opacity-100 transition shadow-soft">
+              Add to Cart
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-serif text-3xl font-bold">${p.name}</h3>
+            <p class="text-gray-500 text-sm">${p.description || ''}</p>
+            <p class="text-gold-600 font-bold mt-2">₦${p.price.toLocaleString()}</p>
+          </div>
+        </div>`;
+    }
+
+    function renderShopPage() {
+      let search = (document.getElementById('shopSearchInput')?.value || '').toLowerCase();
+      let filtered = products.filter(p => p.name.toLowerCase().includes(search));
+      let grid = document.getElementById('shopProductsGrid');
+      if (grid) grid.innerHTML = filtered.map(p => productCard(p)).join('');
+    }
+
+    function addToCart(id) {
+      let p = products.find(x => x.id == id);
+      if (p.stock <= 0) return showToast("Out of stock", "error");
+      let existing = cart.find(i => i.id == id);
+      if (existing) existing.quantity++;
+      else cart.push({ ...p, quantity: 1 });
+      saveAll();
+      updateCartUI();
+      showToast(`${p.name} added`);
+    }
+
+    function updateCartUI() {
+      let total = cart.reduce((a, i) => a + i.price * i.quantity, 0);
+      let count = cart.reduce((a, i) => a + i.quantity, 0);
+      document.getElementById('cartCount').innerText = count;
+      if (count > 0) document.getElementById('cartCount').classList.remove('hidden');
+      else document.getElementById('cartCount').classList.add('hidden');
+      document.getElementById('cartTotal').innerText = `₦${total.toLocaleString()}`;
+      let cartDiv = document.getElementById('cartItems');
+      if (cartDiv) cartDiv.innerHTML = cart.map(i => `
+        <div class="flex justify-between items-center mb-3 bg-champagne-50 p-3 rounded-2xl">
+          <div>
+            <p class="font-medium">${i.name}</p>
+            <p class="text-sm text-gray-500">Qty: ${i.quantity}</p>
+          </div>
+          <div class="text-right">
+            <p>₦${(i.price * i.quantity).toLocaleString()}</p>
+            <button onclick="removeFromCart(${i.id})" class="text-red-500 text-sm"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>`).join('');
+    }
+
+    function removeFromCart(id) { cart = cart.filter(i => i.id != id); saveAll(); updateCartUI(); showToast("Removed"); }
+    function toggleCart() { document.getElementById('cartSidebar').classList.toggle('hidden'); }
+    function showCheckout() { if (cart.length === 0) return showToast("Cart empty"); document.getElementById('checkoutModal').classList.remove('hidden'); }
+    function closeCheckout() { document.getElementById('checkoutModal').classList.add('hidden'); }
+
+    document.getElementById('checkoutForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let total = cart.reduce((a, i) => a + i.price * i.quantity, 0);
+      let order = { id: Date.now(), items: [...cart], total, status: 'pending', date: new Date().toLocaleString() };
+      orders.push(order);
+      cart = [];
+      saveAll();
+      updateCartUI();
+      closeCheckout();
+      notifyAdmin("New Order", `A customer just placed an order worth ₦${total.toLocaleString()}`, 'order');
+      showToast("Order placed! Admin notified.");
+      if (typeof renderAdminAll === 'function') renderAdminAll();
+    });
+
+    function showPage(page) {
+      document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+      window.scrollTo(0, 0);
+      if (page === 'shop') renderShopPage();
+    }
+
+    function showAdminLogin() {
+      let pwd = prompt("🔐 ADMIN ACCESS\nEnter password:");
+      if (pwd === 'yinka4me!') {
+        document.getElementById('adminPage').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        renderAdminAll();
+        renderAdminNotifications();
+      } else if (pwd !== null) {
+        alert("❌ Wrong password!");
+      }
+    }
+    document.getElementById('secretAdminTrigger')?.addEventListener('click', showAdminLogin);
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+        e.preventDefault();
+        showAdminLogin();
+      }
+    });
+
+    function closeAdminPage() { document.getElementById('adminPage').classList.add('hidden'); document.body.style.overflow = ''; }
+    function renderAdminAll() { updateStats(); renderAdminProducts(); renderAdminOrders(); renderConsultPayments(); renderAdminNotifications(); }
+
+    function updateStats() {
+      document.getElementById('statProducts').innerText = products.length;
+      document.getElementById('statOrders').innerText = orders.length;
+      document.getElementById('statConsults').innerText = consultPayments.length;
+      let revenue = orders.filter(o => o.status === 'confirmed').reduce((a, o) => a + o.total, 0) + consultPayments.reduce((a, c) => a + 5000, 0);
+      document.getElementById('statRevenue').innerHTML = `₦${revenue.toLocaleString()}`;
+    }
+
+    function renderAdminProducts() {
+      let list = document.getElementById('adminProductList');
+      list.innerHTML = products.map(p => `
+        <div class="flex justify-between items-center border-b p-3 hover:bg-gray-50 rounded-xl">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-12 h-12 object-cover rounded-lg">
+            <div>
+              <span class="font-medium block">${p.name}</span>
+              <span class="text-gold-600">₦${p.price}</span>
+              <span class="text-xs text-gray-500 ml-2">stock:${p.stock}</span>
+              <span class="ml-2 text-[10px] px-2 py-1 rounded-full bg-gold-50 text-gold-700">${normalizeBadge(p.badge)}</span>
+            </div>
+          </div>
+          <button onclick="deleteProduct(${p.id})" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i> Delete</button>
+        </div>`).join('');
+    }
+
+    function deleteProduct(id) {
+      if (confirm("Delete product globally?")) {
+        products = products.filter(p => p.id !== id);
+        saveAll();
+        renderUI();
+        renderAdminAll();
+        showToast("Product deleted");
+      }
+    }
+
+    function renderAdminOrders() {
+      let container = document.getElementById('adminOrdersList');
+      container.innerHTML = orders.map(o => `
+        <div class="border p-4 rounded-2xl bg-champagne-50">
+          <div class="flex justify-between">
+            <span class="font-bold">Order #${o.id}</span>
+            <span class="text-sm">${o.date}</span>
+          </div>
+          <p>Items: ${o.items.map(i => i.name).join(', ')}</p>
+          <p class="font-bold">Total: ₦${o.total.toLocaleString()}</p>
+          <p>Status: <span class="font-semibold ${o.status === 'confirmed' ? 'text-green-600' : 'text-yellow-600'}">${o.status}</span></p>
+          ${o.status === 'pending' ? `<button onclick="confirmOrder(${o.id})" class="mt-2 bg-green-500 text-white px-4 py-2 rounded-xl text-sm">Confirm Order</button>` : ''}
+        </div>`).join('');
+    }
+
+    function confirmOrder(id) {
+      let order = orders.find(o => o.id === id);
+      if (order) order.status = 'confirmed';
+      saveAll();
+      renderAdminAll();
+      showToast("Order confirmed");
+    }
+
+    function renderConsultPayments() {
+      let box = document.getElementById('consultPaymentsList');
+      box.innerHTML = consultPayments.map(c => `
+        <div class="border p-4 rounded-2xl bg-white">
+          <div class="flex justify-between">
+            <span class="font-bold">Payment ID: ${c.id}</span>
+            <span class="text-xs">${new Date(c.date).toLocaleString()}</span>
+          </div>
+          <p>Receipt: ${c.receiptName}</p>
+          <p>Chat Status: <span class="font-bold ${c.chatActive ? 'text-green-600' : 'text-red-500'}">${c.chatActive ? '✅ Active' : '❌ Inactive'}</span></p>
+          <button onclick="toggleConsultChatAccess(${c.id})" class="mt-2 ${c.chatActive ? 'bg-yellow-500' : 'bg-green-500'} text-white px-3 py-2 rounded-xl text-sm">
+            ${c.chatActive ? 'Revoke Access' : 'Approve & Enable Chat'}
+          </button>
+        </div>`).join('');
+    }
+
+    function toggleConsultChatAccess(payId) {
+      let pay = consultPayments.find(p => p.id === payId);
+      if (pay) {
+        pay.chatActive = !pay.chatActive;
+        if (pay.chatActive) {
+          showToast("Chat activated!");
+          notifyAdmin("New Consultation", `A consultation payment was uploaded: ${pay.receiptName}`, 'consult');
+          let welcomeMsg = {
+            id: Date.now(),
+            consultId: pay.id,
+            text: "WELCOME TO DIVAYP_GLOW. What recommendation do you need from us?\n\nCategories:\n• Body Care\n• Face Care\n• Lip Care\n• Makeup\n• Fragrance\n• Hair Care",
+            sender: 'admin',
+            timestamp: Date.now()
+          };
+          consultMessages.push(welcomeMsg);
+        }
+        saveAll();
+        renderAdminAll();
+        checkActiveConsultSession();
+      }
+    }
+
+    function sendAdminReply() {
+      let consultId = parseInt(document.getElementById('adminReplyConsultId').value);
+      let msgText = document.getElementById('adminReplyMessage').value;
+      if (!consultId || !msgText) return showToast("Enter Payment ID and message");
+      let payExists = consultPayments.find(p => p.id === consultId);
+      if (!payExists) return showToast("Payment ID not found");
+      let newMsg = { id: Date.now(), consultId, text: msgText, sender: 'admin', timestamp: Date.now() };
+      consultMessages.push(newMsg);
+      saveAll();
+      showToast("Reply sent");
+      document.getElementById('adminReplyMessage').value = '';
+      if (activeChatId === consultId) loadChatMessages();
+    }
+
+    function submitConsultPayment() {
+      let file = document.getElementById('consultReceipt').files[0];
+      if (!file) return alert("Please upload payment screenshot");
+      let reader = new FileReader();
+      reader.onload = function(ev) {
+        let newPayment = {
+          id: Date.now(),
+          receiptData: ev.target.result,
+          receiptName: file.name,
+          chatActive: false,
+          date: new Date().toISOString()
+        };
+        consultPayments.push(newPayment);
+        saveAll();
+        closeConsultModal();
+        notifyAdmin("New Consultation Upload", `A consultation receipt was uploaded: ${file.name}`, 'consult');
+        showToast("Receipt submitted! Admin notified.");
+        renderAdminAll();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openConsultModal() { document.getElementById('consultModal').classList.remove('hidden'); }
+    function closeConsultModal() { document.getElementById('consultModal').classList.add('hidden'); }
+
+    function checkActiveConsultSession() {
+      let active = consultPayments.find(p => p.chatActive === true);
+      if (active) {
+        activeChatId = active.id;
+        document.getElementById('consultChatPanel').classList.remove('hidden');
+        loadChatMessages();
+      } else {
+        document.getElementById('consultChatPanel').classList.add('hidden');
+        activeChatId = null;
+      }
+    }
+
+    function loadChatMessages() {
+      let msgs = consultMessages.filter(m => m.consultId === activeChatId);
+      let container = document.getElementById('chatMessages');
+      if (container) container.innerHTML = msgs.map(m => `
+        <div class="${m.sender === 'admin' ? 'bg-gold-100' : 'bg-white'} p-3 rounded-2xl shadow-sm border">
+          <b>${m.sender === 'admin' ? '👑 Diva Yinka' : 'You'}:</b><br>
+          <span class="text-sm whitespace-pre-line">${m.text}</span>
+        </div>`).join('');
+      container?.scrollTo(0, container.scrollHeight);
+    }
+
+    function sendChatMessage() {
+      let input = document.getElementById('chatInput');
+      let txt = input.value.trim();
+      if (!txt || !activeChatId) return;
+      let msg = { id: Date.now(), consultId: activeChatId, text: txt, sender: 'customer', timestamp: Date.now() };
+      consultMessages.push(msg);
+      saveAll();
+      loadChatMessages();
+      input.value = '';
+    }
+
+    function closeChatPanel() { document.getElementById('consultChatPanel').classList.add('hidden'); }
+
+    function showToast(msg, type = 'success') {
+      let cont = document.getElementById('toastContainer');
+      let toast = document.createElement('div');
+      toast.className = `toast bg-white shadow-lg p-3 rounded-xl border-l-4 ${type === 'success' ? 'border-gold-500' : 'border-red-500'}`;
+      toast.innerText = msg;
+      cont.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 10);
+      setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+
+    const adminImageInput = document.getElementById('adminProdImageFile');
+    const adminImagePreview = document.getElementById('adminImagePreview');
+    const adminImagePreviewImg = document.getElementById('adminImagePreviewImg');
+
+    adminImageInput?.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) {
+        adminImagePreview.classList.add('hidden');
+        adminImagePreviewImg.src = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        adminImagePreviewImg.src = e.target.result;
+        adminImagePreview.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('adminAddProductForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      const imageFile = document.getElementById('adminProdImageFile').files[0];
+      if (!imageFile) {
+        showToast("Please choose a product image", "error");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        let newProd = {
+          id: Date.now(),
+          name: document.getElementById('adminProdName').value,
+          price: parseInt(document.getElementById('adminProdPrice').value),
+          category: document.getElementById('adminProdCategory').value,
+          image: ev.target.result,
+          description: "Premium product",
+          badge: document.getElementById('adminProdTag').value,
+          stock: parseInt(document.getElementById('adminProdStock').value),
+          featured: document.getElementById('adminProdFeatured').checked
+        };
+        products.push(newProd);
+        saveAll();
+        renderUI();
+        renderAdminAll();
+        this.reset();
+        adminImagePreview.classList.add('hidden');
+        adminImagePreviewImg.src = '';
+        showToast("Product added");
+      }.bind(this);
+      reader.readAsDataURL(imageFile);
+    });
+
+    window.showAdminLogin = showAdminLogin;
+    window.closeAdminPage = closeAdminPage;
+    window.deleteProduct = deleteProduct;
+    window.confirmOrder = confirmOrder;
+    window.toggleConsultChatAccess = toggleConsultChatAccess;
+    window.sendAdminReply = sendAdminReply;
+    window.submitConsultPayment = submitConsultPayment;
+    window.openConsultModal = openConsultModal;
+    window.closeConsultModal = closeConsultModal;
+    window.sendChatMessage = sendChatMessage;
+    window.closeChatPanel = closeChatPanel;
+    window.showPage = showPage;
+    window.addToCart = addToCart;
+    window.removeFromCart = removeFromCart;
+    window.toggleCart = toggleCart;
+    window.showCheckout = showCheckout;
+    window.closeCheckout = closeCheckout;
+    window.toggleMobileMenu = function(){ document.getElementById('mobileMenu').classList.toggle('hidden'); };
+    window.clearNotifications = clearNotifications;
+
+    window.addEventListener('storage', (e) => {
+      if (e.key && e.key.startsWith('divayp_')) {
+        products = JSON.parse(localStorage.getItem('divayp_products')) || products;
+        cart = JSON.parse(localStorage.getItem('divayp_cart')) || cart;
+        orders = JSON.parse(localStorage.getItem('divayp_orders')) || orders;
+        consultPayments = JSON.parse(localStorage.getItem('divayp_consult_payments')) || consultPayments;
+        consultMessages = JSON.parse(localStorage.getItem('divayp_consult_messages')) || consultMessages;
+        adminNotifications = JSON.parse(localStorage.getItem('divayp_notifications')) || adminNotifications;
+        renderUI();
+        renderAdminAll();
+        checkActiveConsultSession();
+      }
+    });
+
+    initApp();
+    setInterval(() => { if(activeChatId) loadChatMessages(); checkActiveConsultSession(); }, 2000);
+  </script>
+</body>
+</html>
